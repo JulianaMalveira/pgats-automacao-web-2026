@@ -9,6 +9,14 @@ Projeto de automação de testes E2E desenvolvido para o trabalho final da disci
 - cypress-mochawesome-reporter
 - GitHub Actions
 
+### Por que cada ferramenta foi usada
+
+- **Cypress** centraliza navegação, interações, asserções e evidências visuais dos fluxos E2E.
+- **Mochawesome** transforma os resultados de execução em um relatório HTML compartilhável.
+- **Fixtures JSON** separa dados de teste do código dos cenários e facilita sua revisão.
+- **GitHub Actions** executa a suíte em ambiente limpo e publica o relatório e os artefatos gerados.
+- **Comandos customizados** concentram a geração de dados de teste reutilizáveis, como o e-mail único.
+
 ## Pré-requisitos
 
 Antes de executar o projeto, instale:
@@ -123,7 +131,7 @@ A configuração está em `cypress.config.js`.
 - Mudanças de arquivos não são monitoradas durante a execução
 - Reporter: `cypress-mochawesome-reporter`
 - Relatório: `cypress/reports`
-- Exceções não tratadas originadas por scripts de terceiros não interrompem os testes
+- Falhas de JavaScript que não correspondam aos fluxos testados não são ignoradas automaticamente. Isso mantém o foco nas asserções do sistema e permite que erros da aplicação sejam investigados.
 
 ## Integração contínua
 
@@ -133,7 +141,7 @@ O workflow do GitHub Actions localizado em `.github/workflows/cypress.yml` execu
 - Pull requests
 - Execução manual pelo GitHub Actions
 
-O pipeline usa Node.js 20, instala as dependências com `npm ci`, executa o Cypress e publica os relatórios e capturas de tela como artefatos.
+O pipeline usa Node.js 20, instala as dependências com `npm ci`, executa o Cypress e publica relatórios, capturas de tela e vídeos como artefatos.
 
 ## Limpeza e entrega
 
