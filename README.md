@@ -50,6 +50,12 @@ Ou diretamente com Cypress:
 npx cypress run
 ```
 
+Para executar somente os cenários do trabalho final:
+
+```bash
+npx cypress run --spec "cypress/e2e/trabalho_final.cy.js"
+```
+
 Abrir a interface gráfica do Cypress:
 
 ```bash
