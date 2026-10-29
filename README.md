@@ -71,7 +71,7 @@ O arquivo principal de testes é `cypress/e2e/trabalho_final.cy.js` e contempla 
 | 15 | Realização de pedido após cadastro antes do checkout |
 | 16 | Realização de pedido após login antes do checkout |
 
-Os cenários usam dados dinâmicos e removem a conta criada ao final dos fluxos, reduzindo interferências entre execuções.
+Os cenários usam dados centralizados em `cypress/fixtures/users.json` e e-mails únicos gerados pelo comando customizado `cy.uniqueEmail`. As contas criadas são removidas ao final dos testes ou pela limpeza executada após cada cenário.
 
 ## Arquitetura
 
@@ -82,6 +82,7 @@ cypress/
 ├── e2e/
 │   └── trabalho_final.cy.js
 ├── fixtures/
+│   └── users.json
 ├── modules/
 │   ├── cadastro/
 │   ├── carrinho/
@@ -100,6 +101,8 @@ cypress/
 - `produtos`: navega pela página de produtos, pesquisa itens e valida detalhes.
 - `carrinho`: adiciona produtos, executa checkout e realiza pagamento.
 - `rodape`: acessa o rodapé e valida a inscrição na newsletter.
+
+O arquivo de suporte `cypress/support/commands.js` adiciona o comando `cy.uniqueEmail(prefixo)`, utilizado para criar endereços de e-mail exclusivos em cada execução.
 
 ## Relatórios e evidências
 
