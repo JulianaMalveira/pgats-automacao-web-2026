@@ -123,9 +123,8 @@ O arquivo de suporte `cypress/support/commands.js` adiciona o comando `cy.unique
 O projeto utiliza o Mochawesome para gerar relatórios HTML.
 
 - Relatórios: `cypress/reports/`
-- Capturas de tela em falhas: `cypress/screenshots/`
-- Vídeos do Cypress: `cypress/videos/`
-- Downloads gerados pelos testes: `cypress/downloads/`
+- Capturas de tela: geradas automaticamente pelo Cypress em falhas
+- Vídeos: `cypress/videos/`
 
 Esses diretórios são ignorados pelo Git por serem artefatos gerados durante a execução.
 
