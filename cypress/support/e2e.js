@@ -13,13 +13,9 @@
 // https://on.cypress.io/configuration
 // ***********************************************************
 
-// Import commands.js using ES2015 syntax:
 import 'cypress-mochawesome-reporter/register';
+import './commands';
 
-// Tratamento global para impedir que exceções do site (como anúncios ou scripts de terceiros) quebrem os testes
-Cypress.on('uncaught:exception', (err, runnable) => {
+Cypress.on('uncaught:exception', () => {
   return false;
 });
-
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
