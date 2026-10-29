@@ -15,7 +15,7 @@ module.exports = defineConfig({
     reportPageTitle: 'Relatório de Testes - PGATS Automation Exercise',
     embeddedScreenshots: true,
     inlineAssets: true,
-    autoOpen: true, // <--- ABRE O RELATÓRIO AUTOMATICAMENTE AO FINAL
+    autoOpen: false, // Evita tentar abrir o navegador em ambientes CI/headless
     saveAllAttempts: false
   }
 });
