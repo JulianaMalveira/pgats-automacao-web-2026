@@ -3,6 +3,7 @@ name: Cypress E2E Tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   cypress:
