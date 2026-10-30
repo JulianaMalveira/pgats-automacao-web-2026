@@ -27,40 +27,21 @@ describe('Trabalho de Conclusao PGATS - Automation Exercise E2E', () => {
     });
   });
 
-  const cadastrar = (nome, email, dadosFormulario = dados.cadastroPadrao) => {
-    cy.get('a[href="/login"]').click();
-    cadastro.iniciarCadastro(nome, email);
-    cadastro.preencherFormularioCompleto({
-      senha: dados.senhaPadrao,
-      ...dadosFormulario
-    });
-    cadastro.validarContaCriada();
-  };
-
-  const fazerCompra = () => {
-    produtos.navegarParaProdutos();
-    carrinho.adicionarPrimeiroProdutoAoCarrinho();
-    carrinho.prosseguirParaCheckout();
-    carrinho.clicarPlaceOrder();
-    carrinho.preencherDadosPagamento(dados.pagamento);
-    carrinho.validarPedidoConcluidoComSucesso();
-  };
-
   it('Caso 1: Cadastrar usuario com sucesso e excluir conta', () => {
     cy.uniqueEmail('aluna_pgats').then((email) => {
-      cadastrar('Juliana Malveira', email);
+      cadastro.realizarCadastro(dados.nomes.cadastro, email, dados.cadastroPadrao, dados.senhaPadrao);
       login.excluirConta();
     });
   });
 
   it('Caso 2: Login de usuario com e-mail e senha corretos', () => {
     cy.uniqueEmail('aluna_login').then((email) => {
-      cadastrar('Juliana Login', email);
+      cadastro.realizarCadastro(dados.nomes.login, email, dados.cadastroPadrao, dados.senhaPadrao);
       login.efetuarLogout();
 
       cy.get('a[href="/login"]').click();
       login.preencherLogin(email, dados.senhaPadrao);
-      login.validarUsuarioLogado('Juliana Login');
+      login.validarUsuarioLogado(dados.nomes.login);
       login.excluirConta();
     });
   });
@@ -73,7 +54,7 @@ describe('Trabalho de Conclusao PGATS - Automation Exercise E2E', () => {
 
   it('Caso 4: Logout do usuario com sucesso', () => {
     cy.uniqueEmail('aluna_logout').then((email) => {
-      cadastrar('Juliana Logout', email);
+      cadastro.realizarCadastro(dados.nomes.logout, email, dados.cadastroPadrao, dados.senhaPadrao);
       login.efetuarLogout();
       cy.url().should('include', '/login');
 
@@ -84,14 +65,12 @@ describe('Trabalho de Conclusao PGATS - Automation Exercise E2E', () => {
 
   it('Caso 5: Tentar cadastrar usuario com e-mail ja existente', () => {
     cy.uniqueEmail('aluna_existente').then((email) => {
-      cadastrar('Usuario Existente', email);
+      cadastro.realizarCadastro(dados.nomes.usuarioExistente, email, dados.cadastroPadrao, dados.senhaPadrao);
       login.efetuarLogout();
 
       cy.get('a[href="/login"]').click();
-      cadastro.iniciarCadastro('Usuario Existente', email);
-      cy.get('.signup-form form p')
-        .should('be.visible')
-        .and('contain', 'Email Address already exist!');
+      cadastro.iniciarCadastro(dados.nomes.usuarioExistente, email);
+      cadastro.validarEmailJaExistente();
 
       login.preencherLogin(email, dados.senhaPadrao);
       login.excluirConta();
@@ -121,20 +100,22 @@ describe('Trabalho de Conclusao PGATS - Automation Exercise E2E', () => {
 
   it('Caso 15: Fazer pedido: cadastrar antes do Checkout', () => {
     cy.uniqueEmail('aluna_checkout').then((email) => {
-      cadastrar('Juliana Checkout', email);
-      fazerCompra();
+      cadastro.realizarCadastro(dados.nomes.checkout, email, dados.cadastroPadrao, dados.senhaPadrao);
+      produtos.navegarParaProdutos();
+      carrinho.realizarPedido(dados.pagamento);
       login.excluirConta();
     });
   });
 
   it('Caso 16: Fazer pedido: fazer login antes do Checkout', () => {
     cy.uniqueEmail('aluna_login_checkout').then((email) => {
-      cadastrar('Juliana LoginCheckout', email);
+      cadastro.realizarCadastro(dados.nomes.loginCheckout, email, dados.cadastroPadrao, dados.senhaPadrao);
       login.efetuarLogout();
 
       cy.get('a[href="/login"]').click();
       login.preencherLogin(email, dados.senhaPadrao);
-      fazerCompra();
+      produtos.navegarParaProdutos();
+      carrinho.realizarPedido(dados.pagamento);
       login.excluirConta();
     });
   });

@@ -1,5 +1,13 @@
 {
   "senhaPadrao": "SenhaSegura123",
+  "nomes": {
+    "cadastro": "Juliana Malveira",
+    "login": "Juliana Login",
+    "logout": "Juliana Logout",
+    "usuarioExistente": "Usuario Existente",
+    "checkout": "Juliana Checkout",
+    "loginCheckout": "Juliana LoginCheckout"
+  },
   "cadastroPadrao": {
     "dia": "10",
     "mes": "May",

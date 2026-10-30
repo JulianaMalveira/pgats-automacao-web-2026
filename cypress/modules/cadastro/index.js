@@ -17,7 +17,8 @@ const seletores = {
   celular: '[data-qa="mobile_number"]',
   botaoCriarConta: '[data-qa="create-account"]',
   mensagemContaCriada: '[data-qa="account-created"]',
-  botaoContinuar: '[data-qa="continue-button"]'
+  botaoContinuar: '[data-qa="continue-button"]',
+  mensagemEmailExistente: '.signup-form form p'
 };
 
 export const cadastro = {
@@ -49,5 +50,21 @@ export const cadastro = {
       .should('be.visible')
       .and('contains.text', 'Account Created');
     cy.get(seletores.botaoContinuar).click();
+  },
+
+  realizarCadastro(nome, email, dadosCadastro, senha) {
+    cy.get('a[href="/login"]').click();
+    cadastro.iniciarCadastro(nome, email);
+    cadastro.preencherFormularioCompleto({
+      senha,
+      ...dadosCadastro
+    });
+    cadastro.validarContaCriada();
+  },
+
+  validarEmailJaExistente() {
+    cy.get(seletores.mensagemEmailExistente)
+      .should('be.visible')
+      .and('contain', 'Email Address already exist!');
   }
 };

@@ -41,5 +41,13 @@ export const carrinho = {
     cy.get(seletores.mensagemSucessoPedido)
       .should('be.visible')
       .and('contains.text', 'Order Placed');
+  },
+
+  realizarPedido(dadosPagamento) {
+    carrinho.adicionarPrimeiroProdutoAoCarrinho();
+    carrinho.prosseguirParaCheckout();
+    carrinho.clicarPlaceOrder();
+    carrinho.preencherDadosPagamento(dadosPagamento);
+    carrinho.validarPedidoConcluidoComSucesso();
   }
 };
