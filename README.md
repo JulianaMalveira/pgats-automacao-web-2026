@@ -1,6 +1,6 @@
 # PGATS - Automação Web 2026
 
-Projeto de automação de testes E2E desenvolvido para o trabalho final da disciplina PGATS, utilizando Cypress para validar fluxos da aplicação [Automation Exercise](https://www.automationexercise.com).
+Projeto de automação de testes E2E desenvolvido para o trabalho final da disciplina Automação de Testes na Camada de Interface (Web), utilizando Cypress para validar fluxos da aplicação [Automation Exercise](https://www.automationexercise.com).
 
 ## Tecnologias
 
@@ -183,4 +183,4 @@ npm install
 
 ## Autora
 
-Projeto desenvolvido por Juliana Malveira para o curso PGATS - Automação Web 2026.
+Projeto desenvolvido por Juliana Malveira para a Pós Graduação em Automação de Testes de Software (PGATS).
